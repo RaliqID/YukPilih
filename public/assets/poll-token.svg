@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 150" fill="none">
+  <rect width="480" height="150" fill="#1C1A16"/>
+  <circle cx="410" cy="75" r="96" fill="#B86B29" fill-opacity="0.1"/>
+  <circle cx="90" cy="140" r="78" fill="#1B4D3E" fill-opacity="0.18"/>
+  <rect x="44" y="30" width="276" height="90" rx="12" fill="#24211B" stroke="#B86B29" stroke-opacity="0.65" stroke-width="1.5"/>
+  <line x1="238" y1="30" x2="238" y2="120" stroke="#B86B29" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="238" cy="30" r="8" fill="#1C1A16"/>
+  <circle cx="238" cy="120" r="8" fill="#1C1A16"/>
+  <rect x="64" y="48" width="96" height="10" rx="5" fill="#D4A359" fill-opacity="0.75"/>
+  <rect x="64" y="68" width="146" height="8" rx="4" fill="#57534E"/>
+  <rect x="64" y="86" width="124" height="18" rx="5" fill="#141413" stroke="#3A3832"/>
+  <text x="126" y="99" fill="#D4A359" font-family="monospace" font-size="10" font-weight="700" text-anchor="middle">TKN-SINGLE-USE</text>
+  <circle cx="279" cy="75" r="20" fill="#1B4D3E" stroke="#3D9978" stroke-width="1.5"/>
+  <path d="M272 75L277 80L287 69" stroke="#F6F4EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(352, 42)">
+    <circle cx="34" cy="24" r="16" stroke="#D4A359" stroke-width="2.2" fill="#24211B"/>
+    <circle cx="34" cy="24" r="5" fill="#D4A359"/>
+    <path d="M34 40V68M34 55H46M34 64H42" stroke="#D4A359" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

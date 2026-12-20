@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Clients["Antarmuka Pengguna"]
+        M["Mobile / Web Voter (375px-1440px)"]
+        C["Creator & Admin Studio"]
+        P["Live Projector Mode (QR + PIN)"]
+    end
+
+    subgraph AppLayer["Application & API Layer (Auto-Port 4310+)"]
+        AUTH["Auth & RBAC Middleware (HMAC Cookie)"]
+        GUARD["Anti-Duplicate & Rate Limit Guard"]
+        ENGINE["Voting & Tally Engine (Single / Multi / IRV / Rating)"]
+        AUDIT["SHA-256 Audit Chain & Receipt Service"]
+        SSE["In-Memory SSE Event Hub (text/event-stream)"]
+    end
+
+    subgraph Storage["Persistence Layer"]
+        DB[("SQLite WAL Relational DB (node:sqlite)")]
+    end
+
+    M -->|"POST /api/v1/polls/:slug/votes"| GUARD
+    C -->|"CRUD Poll & Token Batch"| AUTH
+    P -->|"GET /api/v1/polls/:slug/stream"| SSE
+
+    AUTH --> DB
+    GUARD --> ENGINE
+    ENGINE --> AUDIT
+    AUDIT -->|"BEGIN IMMEDIATE Transaction"| DB
+    AUDIT -->|"Publish Tally Event"| SSE
+    SSE -->|"Push Live Update"| P
+    SSE -->|"Push Live Update"| M

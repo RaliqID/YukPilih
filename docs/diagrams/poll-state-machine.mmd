@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> DRAFT : "Creator membuat draf"
+    DRAFT --> SCHEDULED : "Jadwalkan starts_at di masa depan"
+    DRAFT --> ACTIVE : "Publikasikan langsung"
+    SCHEDULED --> ACTIVE : "Waktu starts_at tercapai / Buka manual"
+    SCHEDULED --> DRAFT : "Kembalikan ke draf"
+    SCHEDULED --> CLOSED : "Batalkan / Tutup"
+    ACTIVE --> PAUSED : "Creator jeda sementara"
+    PAUSED --> ACTIVE : "Creator lanjutkan"
+    ACTIVE --> CLOSED : "Waktu ends_at tercapai / Tutup manual"
+    PAUSED --> CLOSED : "Tutup permanen"
+    CLOSED --> ARCHIVED : "Arsipkan pasca-keputusan"
+    ARCHIVED --> [*]

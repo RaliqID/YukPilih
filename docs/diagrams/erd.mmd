@@ -1,0 +1,90 @@
+erDiagram
+    USERS ||--o{ POLLS : "creates"
+    POLLS ||--|{ POLL_OPTIONS : "has"
+    POLLS ||--o{ INVITE_TOKENS : "issues"
+    POLLS ||--o{ VOTES : "receives"
+    USERS ||--o{ VOTES : "casts_optional"
+    INVITE_TOKENS ||--o| VOTES : "redeemed_by"
+    VOTES ||--|{ VOTE_CHOICES : "contains"
+    POLL_OPTIONS ||--o{ VOTE_CHOICES : "selected_in"
+    POLLS ||--o{ AUDIT_LOGS : "tracks"
+
+    USERS {
+        string id PK
+        string name
+        string email UK
+        string password_hash
+        string role
+        string segment_label
+        datetime created_at
+    }
+
+    POLLS {
+        string id PK
+        string creator_id FK
+        string slug UK
+        string join_pin UK
+        string title
+        string description
+        string voting_type
+        string access_mode
+        string result_visibility
+        string status
+        int quorum_target
+        int max_choices
+        int allow_segment_tag
+        string segment_options_json
+        datetime starts_at
+        datetime ends_at
+        datetime created_at
+    }
+
+    POLL_OPTIONS {
+        string id PK
+        string poll_id FK
+        string label
+        string description
+        string color_token
+        int sort_order
+    }
+
+    INVITE_TOKENS {
+        string id PK
+        string poll_id FK
+        string code_hash UK
+        string code_prefix
+        string segment_label
+        datetime used_at
+        datetime created_at
+    }
+
+    VOTES {
+        string id PK
+        string poll_id FK
+        string user_id FK
+        string token_id FK
+        string voter_hash
+        string receipt_code UK
+        string segment_label
+        string prev_hash
+        string curr_hash
+        string idempotency_key
+        datetime created_at
+    }
+
+    VOTE_CHOICES {
+        string id PK
+        string vote_id FK
+        string option_id FK
+        int rank_position
+        int rating_value
+    }
+
+    AUDIT_LOGS {
+        string id PK
+        string poll_id FK
+        string actor_id
+        string action
+        string metadata_json
+        datetime created_at
+    }

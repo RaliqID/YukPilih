@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 150" fill="none">
+  <rect width="480" height="150" fill="#151A18"/>
+  <circle cx="240" cy="148" r="120" stroke="#3D9978" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M104 128 A 136 136 0 0 1 376 128" stroke="#283530" stroke-width="16" stroke-linecap="round"/>
+  <path d="M104 128 A 136 136 0 0 1 342 54" stroke="#1B4D3E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M312 36 A 136 136 0 0 1 344 56" stroke="#D4A359" stroke-width="16" stroke-linecap="round"/>
+  <line x1="240" y1="128" x2="320" y2="56" stroke="#F6F4EF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="240" cy="128" r="10" fill="#D4A359" stroke="#151A18" stroke-width="3"/>
+  <g fill="#D4A359">
+    <circle cx="136" cy="52" r="3"/>
+    <circle cx="182" cy="30" r="3"/>
+    <circle cx="240" cy="22" r="3.5"/>
+    <circle cx="298" cy="30" r="3"/>
+    <circle cx="344" cy="52" r="3"/>
+  </g>
+  <rect x="34" y="28" width="94" height="32" rx="8" fill="#1D2623" stroke="#3D9978" stroke-opacity="0.45"/>
+  <text x="81" y="48" fill="#A7F3D0" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">SKALA 1 - 5</text>
+  <rect x="360" y="96" width="88" height="32" rx="8" fill="#24211B" stroke="#D4A359" stroke-opacity="0.5"/>
+  <text x="404" y="116" fill="#D4A359" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">4.50 / 5</text>
+</svg>
